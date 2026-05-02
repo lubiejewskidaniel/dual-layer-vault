@@ -1,0 +1,238 @@
+.page {
+	min-height: 100vh;
+	background:
+		linear-gradient(rgba(2, 6, 23, 0.82), rgba(2, 6, 23, 0.96)),
+		url("/backgrounds/vault-dashboard.png");
+
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+}
+
+/* keeps content readable and centered */
+.container {
+	max-width: 1120px;
+	margin: 0 auto;
+	padding: 40px 24px;
+	color: #f8fafc;
+}
+
+.header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 24px;
+	margin-bottom: 24px;
+}
+
+.eyebrow {
+	margin: 0 0 8px;
+	color: #93c5fd;
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.header h1 {
+	margin: 0 0 8px;
+	font-size: 34px;
+	letter-spacing: -0.03em;
+	color: #f8fafc;
+}
+
+.header p {
+	margin: 0;
+	color: #cbd5e1;
+	line-height: 1.6;
+}
+
+.signedInText {
+	margin: 0 0 28px;
+	color: #94a3b8;
+	font-size: 13px;
+}
+
+.backButton {
+	padding: 10px 16px;
+	border-radius: 999px;
+	border: none;
+
+	background: linear-gradient(135deg, #2563eb, #0f172a);
+	color: white;
+
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+
+	box-shadow: 0 12px 30px rgba(37, 99, 235, 0.22);
+	transition: all 0.2s ease;
+}
+
+.backButton:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 16px 36px rgba(37, 99, 235, 0.3);
+}
+
+/* same box style for loading and no-result message */
+.loading,
+.empty {
+	background: rgba(15, 23, 42, 0.72);
+	backdrop-filter: blur(18px);
+
+	padding: 28px;
+	border-radius: 22px;
+	border: 1px solid rgba(148, 163, 184, 0.22);
+
+	color: #cbd5e1;
+	text-align: center;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 20px;
+}
+
+/* log card with a glass style */
+.card {
+	position: relative;
+	overflow: hidden;
+
+	padding: 22px;
+	border-radius: 22px;
+
+	background:
+		linear-gradient(180deg, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.68)),
+		linear-gradient(135deg, rgba(96, 165, 250, 0.08), transparent 40%);
+
+	backdrop-filter: blur(18px);
+
+	border: 1px solid rgba(148, 163, 184, 0.22);
+
+	box-shadow:
+		0 24px 70px rgba(0, 0, 0, 0.35),
+		inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+	transition: all 0.2s ease;
+}
+
+.card:hover {
+	transform: translateY(-3px);
+	border-color: rgba(96, 165, 250, 0.35);
+	box-shadow:
+		0 30px 90px rgba(0, 0, 0, 0.45),
+		0 0 30px rgba(37, 99, 235, 0.14);
+}
+
+.card::after {
+	content: "";
+	position: absolute;
+	left: 22px;
+	right: 22px;
+	top: 0;
+	height: 1px;
+
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(191, 219, 254, 0.6),
+		transparent
+	);
+}
+
+.cardTop {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.logType {
+	display: inline-flex;
+	padding: 6px 10px;
+	border-radius: 999px;
+
+	background: rgba(37, 99, 235, 0.16);
+	color: #bfdbfe;
+	border: 1px solid rgba(96, 165, 250, 0.22);
+
+	font-size: 12px;
+	font-weight: 800;
+	text-transform: capitalize;
+}
+
+/* little status dot on the right maybe will do dynamic color change later*/
+.dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 999px;
+	background: #60a5fa;
+
+	box-shadow:
+		0 0 0 6px rgba(96, 165, 250, 0.12),
+		0 0 24px rgba(96, 165, 250, 0.5);
+}
+
+.card h2 {
+	margin: 0 0 12px;
+	color: #f8fafc;
+	font-size: 19px;
+	letter-spacing: -0.02em;
+	line-height: 1.35;
+}
+
+.date {
+	margin: 0;
+	color: #94a3b8;
+	font-size: 13px;
+}
+
+.meta {
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.meta p {
+	margin: 6px 0;
+	color: #cbd5e1;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.meta strong {
+	color: #f8fafc;
+}
+
+/* red version for failed login and or pin attempts */
+.failed {
+	border-color: rgba(248, 113, 113, 0.4);
+
+	box-shadow:
+		0 24px 70px rgba(0, 0, 0, 0.35),
+		0 0 30px rgba(248, 113, 113, 0.25);
+}
+
+.failed::after {
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(248, 113, 113, 0.8),
+		transparent
+	);
+}
+
+@media (max-width: 760px) {
+	.header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.backButton {
+		width: 100%;
+	}
+}
