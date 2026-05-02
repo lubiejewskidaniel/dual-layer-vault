@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-	title: "Dual-Layer Personal Vault",
+	title: "DL Personal Vault",
 	description:
 		"Created for Dissertation puproses to support research: Design and Development of a Secure and User-Centric Web Application for the Management of Sensitive Personal Data with a Dual-Layer Coercion-Resistant Access Architecture",
 };
