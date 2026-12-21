@@ -1,132 +1,148 @@
-# 🔐 Dual Layer Vault
+<p align="center"><img src="vault-banner.png" alt="Dual-Layer Vault — Controlled disclosure and user-centred security" width="100%"></p>
 
-A web application for managing personal data using a dual-layer access model,
-designed to improve privacy and control in situations where access may be observed or pressured.
+<h1 align="center">Dual-Layer Vault</h1>
+<p align="center"><strong>Security Engineering · Human-Centred Design · Applied Research</strong></p>
+<p align="center">A research-driven web application exploring how users can control the disclosure of personal data when access takes place under observation or pressure.</p>
+<p align="center"><a href="https://dual-layer-vault.vercel.app/"><strong>Live Research Prototype</strong></a> &nbsp;·&nbsp; <a href="#access-architecture">Architecture</a> &nbsp;·&nbsp; <a href="#research-and-evaluation">Research</a> &nbsp;·&nbsp; <a href="TESTING.md">Test Documentation</a></p>
 
----
+| Research context | Evaluation | Validation | Implementation |
+| :--- | :--- | :--- | :--- |
+| BSc Computing dissertation, 2026 | 22 pre-study responses · 33 post-study responses | 8 documented manual test cases | Next.js · Firebase · Vercel |
 
-## 🌐 Live Demo
+## The engineering problem
 
-https://dual-layer-vault.vercel.app/
+Conventional authentication typically assumes that the person signing in is acting freely. In an observed or coerced access scenario, successful authentication may instead expose information that the user did not intend to disclose.
 
----
+Dual-Layer Vault investigates a different approach: **authentication establishes identity, while a separate access layer governs what is disclosed.** The objective is to reduce involuntary exposure without introducing an unacceptable usability burden.
 
-## 📦 Repository
+The system is a functional research prototype, not a production password manager or a guarantee of protection against coercion.
 
-https://github.com/lubiejewskidaniel/dual-layer-vault
+## Access architecture
 
----
+The application distinguishes two PIN-controlled access modes. Both operate within a user's own authenticated account, but the server enforces different visibility rules.
 
-## 📖 Overview
+| | Standard mode | Protected mode |
+| :--- | :--- | :--- |
+| Access | Standard PIN | Protected PIN |
+| Standard entries | Visible | Visible |
+| Protected entries | Not returned | Visible |
+| Access history | Not accessible | Accessible |
+| Vault session | Time-limited | Time-limited |
 
-This project was developed as part of a final year dissertation investigating how personal data applications
-can improve security in situations where access occurs under pressure or observation.
+```mermaid
+flowchart TD
+    U[User] --> A[Firebase Authentication]
+    A --> V[Server verifies identity and PIN]
+    V --> S[Standard access session]
+    V --> P[Protected access session]
+    S --> R[Server-side entry filtering]
+    P --> R
+    R --> F[(Firestore: user-owned entries)]
+    R --> N[Standard: standard entries only]
+    R --> B[Protected: standard and protected entries]
+    P --> L[Protected access history]
+```
 
-Most existing authentication systems assume that users authenticate voluntarily and under full control.
-However, this assumption does not hold in real-world scenarios where users may be required to unlock their device
-or application in the presence of others.
-In such cases, traditional authentication mechanisms provide little protection,
-as successful login typically grants full access to all stored data.
+*Conceptual access flow: access scope is enforced on the server rather than by hiding protected records in the user interface alone.*
 
-To address this limitation, the project explores a dual-layer, coercion-resistant access model implemented at the application level.
-The system separates data into two categories: standard and protected.
-Standard data remains accessible under normal conditions,
-while protected data requires an additional PIN and remains hidden unless explicitly unlocked.
+## Security implementation
 
-The application was designed as a functional web-based prototype,
-allowing users to interact with both access levels
-and experience controlled disclosure in practice.
-Rather than attempting to eliminate coerced access entirely,
-the system aims to reduce involuntary data exposure by giving users
-more control over what is visible in different access scenarios.
+| Concern | Implementation |
+| :--- | :--- |
+| Identity verification | Firebase Authentication with server-side ID token verification |
+| PIN verification | bcrypt-hashed PINs with cost factor 12 |
+| Access scope | Server-validated, user-bound vault sessions carrying the selected access mode |
+| Session integrity | HMAC-SHA256 signed session cookies; HttpOnly, SameSite=Strict and Secure in production |
+| Exposure reduction | Three-minute vault session expiry and a separate inactivity lock with a warning |
+| Data isolation | Server-side user ownership and access-mode checks; Firestore access rules |
+| Audit visibility | Basic access logging, viewable only in protected mode |
 
-The project also evaluates the trade-off between security and usability,
-as introducing additional access layers may increase complexity and cognitive effort.
+The architectural distinction is intentional: the Firebase identity and vault session serve different purposes, and protected visibility requires a valid protected-mode session.
 
----
+## Application experience
 
-## Demonstration Access
+<table>
+  <tr>
+    <td width="50%"><img src="vault-landing.png" width="100%" alt="Actual public landing screen of Dual-Layer Vault"></td>
+    <td width="50%"><img src="vault-login.png" width="100%" alt="Actual login screen with empty email and password fields"></td>
+  </tr>
+  <tr>
+    <td><strong>Research prototype entry point</strong></td>
+    <td><strong>Identity authentication</strong></td>
+  </tr>
+</table>
 
-Use the [live research prototype](https://dual-layer-vault.vercel.app/) to create an individual test account. Use synthetic data only; do not store real sensitive information in this research prototype.
+The live prototype supports account registration, authentication, PIN-based vault access, entry creation and deletion, mode-specific visibility, automatic locking and access history.
 
----
+[Explore the live prototype](https://dual-layer-vault.vercel.app/) — create an individual test account and use synthetic data only. Do not store real confidential information.
 
-## ✨ Features
+## Research and evaluation
 
-- Dual-layer access model (standard vs protected data)
-- Controlled disclosure of sensitive information
-- PIN-based protection for protected entries
-- Server-side enforcement of access control (Firebase Admin)
-- Automatic vault lock after inactivity
-- Entry management (create, view, delete)
-- Basic access logging
+Developed as part of the BSc (Hons) Computing dissertation at Solent University (2026), using a Design Science Research approach: identify the problem, design and implement an artefact, evaluate it, and reflect on the resulting trade-offs.
 
-The system is designed specifically to support scenarios where access may be observed or occur under pressure.
+**Dissertation:** *Design and Development of a Secure and User-Centric Web Application for the Management of Sensitive Personal Data with a Dual-Layer Coercion-Resistant Access Architecture.*
 
----
+| Evaluation activity | Evidence |
+| :--- | :--- |
+| Pre-study questionnaire | 22 responses exploring perceptions and requirements |
+| Post-study evaluation | 33 participants evaluating the functional prototype |
+| Findings | Participants reported improved perceived protection and generally accepted the additional access complexity; clearer onboarding was identified as an opportunity for improvement. |
 
-## 🛠️ Tech Stack
+These findings reflect reported user perceptions within the study; they do not establish real-world resistance to coercion or independently verified security effectiveness.
 
-Next.js (App Router), Firebase Authentication, Firestore, Firebase Admin SDK, JavaScript / React
+### Research dissemination
 
----
+*Controlled Disclosure in Coercion-Prone Personal Data Management Systems: Design and Evaluation of a Dual-Layer Access Architecture* was accepted with minor revisions for presentation at IEEE IGNITE 2.0 (2026), then withdrawn before publication. It is not a published IEEE paper.
 
-## 🚀 Getting Started (Local Setup)
+## Technology stack
 
-git clone https://github.com/lubiejewskidaniel/dual-layer-vault.git  
+| Layer | Technology |
+| :--- | :--- |
+| Application | Next.js 16 (App Router), React 19, JavaScript |
+| Interface | CSS Modules |
+| Authentication | Firebase Authentication |
+| Data storage | Cloud Firestore |
+| Server operations | Firebase Admin SDK, Next.js route handlers |
+| PIN hashing | bcryptjs |
+| Deployment | Vercel |
+
+## Testing and validation
+
+[TESTING.md](TESTING.md) records eight manual test cases marked PASS, covering:
+
+- Valid and invalid user authentication
+- Protected-data access with and without the correct PIN
+- Automatic vault locking
+- Entry creation and deletion
+- Rejection of unauthenticated API requests
+
+The documented results represent the original functional validation; they are not a new test run, comprehensive automated coverage or an independent security audit.
+
+## Local development
+
+```bash
+git clone https://github.com/lubiejewskidaniel/dual-layer-vault.git
 cd dual-layer-vault
+npm ci
+```
 
-code .
+Configure a separate Firebase project with Authentication and Firestore, then provide the application's Firebase configuration and server-side credentials via a local `.env.local` file. Keep all service-account credentials and session-signing secrets outside version control.
 
-npm install
-
-Create a .env.local file and add Firebase config
-
+```bash
 npm run dev
+```
 
-http://localhost:3000
+Open [http://localhost:3000](http://localhost:3000). Available quality and production-build commands are `npm run lint` and `npm run build`.
 
----
+## Boundaries and future work
 
-## 🔐 Security Notes
+This prototype explores controlled disclosure at the application layer under a bounded threat model. It cannot prevent coercion itself, and does not claim plausible deniability, security certification or protection against advanced compromise.
 
-The application implements a bounded, application-level approach to coercion-resistant access.
+Current limitations include the absence of end-to-end encryption and PIN-attempt throttling, a limited-scale evaluation, and the absence of penetration testing and automated security regression tests.
 
-- PINs are hashed using bcrypt
-- Protected entries are enforced on the server side
-- Secure cookies are used for session handling
-- Automatic locking reduces exposure
-- And firebase rules implemented
-
-The system does not prevent coercion itself but reduces involuntary data disclosure.
+Further work could investigate rate limiting, independent threat modelling and security testing, encryption design, accessible onboarding, and a larger comparative user study.
 
 ---
 
-## ⚠️ Limitations
-
-This project is implemented as a prototype within a bounded threat model.
-
-- No end-to-end encryption
-- No brute-force protection for PIN attempts
-- Does not address advanced threats (e.g. malware)
-- Limited-scale user evaluation
-
----
-
-## 🧪 Testing
-
-Manual testing was conducted covering authentication, PIN access, protected data visibility, and auto-lock behaviour.
-
----
-
-## 🎓 Project Context
-
-This project is part of a BSc dissertation investigating whether a dual-layer,
-coercion-resistant access architecture can improve protection in forced-access scenarios
-without unacceptable usability trade-offs.
-
----
-
-## 👤 Author
-
-Daniel Lubiejewski
+<p align="center"><strong>Daniel Lubiejewski</strong><br>Software Engineer · First-Class BSc (Hons) Computing · MSc Software Engineering Student</p>
+<p align="center"><a href="https://github.com/lubiejewskidaniel">GitHub</a> &nbsp;·&nbsp; <a href="https://www.daniellubiejewski.com">Portfolio</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/daniel-lubiejewski">LinkedIn</a></p>
