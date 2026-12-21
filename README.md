@@ -45,15 +45,9 @@ as introducing additional access layers may increase complexity and cognitive ef
 
 ---
 
-## 🔑 Test Account
+## Demonstration Access
 
-You can create your own account or use the following test credentials:
-
-Email: lubiejewskidaniel@gmail.com  
-Password: 123456
-
-Standard PIN: 1111  
-Protected PIN: 2222
+Use the [live research prototype](https://dual-layer-vault.vercel.app/) to create an individual test account. Use synthetic data only; do not store real sensitive information in this research prototype.
 
 ---
 
