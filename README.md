@@ -29,19 +29,7 @@ The application distinguishes two PIN-controlled access modes. Both operate with
 | Access history | Not accessible | Accessible |
 | Vault session | Time-limited | Time-limited |
 
-```mermaid
-flowchart TD
-    U[User] --> A[Firebase Authentication]
-    A --> V[Server verifies identity and PIN]
-    V --> S[Standard access session]
-    V --> P[Protected access session]
-    S --> R[Server-side entry filtering]
-    P --> R
-    R --> F[(Firestore: user-owned entries)]
-    R --> N[Standard: standard entries only]
-    R --> B[Protected: standard and protected entries]
-    P --> L[Protected access history]
-```
+![System architecture diagram — dual-layer-vault](architecture.svg)
 
 *Conceptual access flow: access scope is enforced on the server rather than by hiding protected records in the user interface alone.*
 
